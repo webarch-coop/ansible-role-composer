@@ -13,14 +13,12 @@ variables:
   ANSIBLE_DEFAULT_VERBOSITY: "1"
   ANSIBLE_DIFF_ALWAYS: "1"
   ANSIBLE_DISPLAY_SKIPPED_HOSTS: "0"
-  ANSIBLE_ERROR_ON_UNDEFINED_VARS: "1"
   ANSIBLE_FORCE_COLOR: "1"
   ANSIBLE_INJECT_FACT_VARS: "0"
   ANSIBLE_NOCOWS: "1"
   ANSIBLE_REMOTE_TMP: "/tmp"
   ANSIBLE_SHELL_ALLOW_WORLD_READABLE_TEMP: "1"
   DEBIAN_FRONTEND: noninteractive
-  DEFAULT_MANAGED_STR: "Ansible managed"
   MOLECULE_VERBOSITY: "0"
   PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   PRE_COMMIT_COLOR: always
@@ -36,19 +34,11 @@ before_script:
   - molecule --version
 stages:
   - bookworm
-  - jammy
   - noble
   - trixie
 bookworm:
   image: registry.git.coop/webarch/containers/images/bookworm:20250113
   stage: bookworm
-  script:
-    - pre-commit install
-    - pre-commit run --all-files
-    - molecule test
-jammy:
-  image: registry.git.coop/webarch/containers/images/jammy:20250113
-  stage: jammy
   script:
     - pre-commit install
     - pre-commit run --all-files

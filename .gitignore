@@ -1,0 +1,6 @@
+*.retry
+.*.swo
+.*.swp
+.ansible
+galaxy/*
+vars/versions.yml
