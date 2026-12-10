@@ -1,4 +1,4 @@
-# Copyright 2019-2025 Chris Croome
+# Copyright 2019-2026 Chris Croome
 #
 # This file is part of the Webarchitects Composer Ansible role.
 #
@@ -18,14 +18,6 @@
 - name: Install and potentially update Composer
   block:
 
-    - name: Packages present
-      ansible.builtin.apt:
-        pkg:
-          - gnupg
-          - php-cli
-        update-cache: true
-        state: present
-
     - name: Include apt role local fact tasks
       ansible.builtin.include_role:
         name: apt
@@ -38,9 +30,9 @@
     - name: Include Composer install tasks
       ansible.builtin.include_tasks: install.yml
       when: >
-        ( not composer_path.stat.exists | bool ) or
-        ( composer_version == "latest" and composer_installed != composer_latest ) or
-        ( composer_version != "latest" and composer_installed != composer_version )
+        (not composer_path.stat.exists | bool) or
+        (composer_version == "latest" and composer_installed != composer_latest) or
+        (composer_version != "latest" and composer_installed != composer_version)
 
     - name: Include Composer version checks
       ansible.builtin.include_tasks: checks.yml

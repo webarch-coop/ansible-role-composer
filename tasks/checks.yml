@@ -1,4 +1,4 @@
-# Copyright 2019-2025 Chris Croome
+# Copyright 2019-2026 Chris Croome
 #
 # This file is part of the Webarchitects Composer Ansible role.
 #
@@ -11,8 +11,16 @@
 - name: Composer and PHP version checks
   block:
 
+    - name: Check which php
+      ansible.builtin.command:
+        cmd: which php
+      check_mode: false
+      changed_when: false
+      register: composer_which_php
+
     - name: Check the version of PHP
-      ansible.builtin.command: php -v
+      ansible.builtin.command:
+        cmd: "{{ composer_which_php.stdout }} -v"
       check_mode: false
       changed_when: false
       register: composer_php_v
@@ -42,7 +50,8 @@
       block:
 
         - name: Check the Composer version
-          ansible.builtin.command: /usr/local/bin/composer --no-ansi -V -n
+          ansible.builtin.command:
+            cmd: /usr/local/bin/composer --no-ansi -V -n
           check_mode: false
           changed_when: false
           register: composer_v

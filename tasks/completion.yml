@@ -1,4 +1,4 @@
-# Copyright 2019-2025 Chris Croome
+# Copyright 2019-2026 Chris Croome
 #
 # This file is part of the Webarchitects Composer Ansible role.
 #
@@ -12,7 +12,8 @@
   block:
 
     - name: Composer Bash completion generated
-      ansible.builtin.command: /usr/local/bin/composer --no-ansi -n completion bash
+      ansible.builtin.command:
+        cmd: /usr/local/bin/composer --no-ansi -n completion bash
       check_mode: false
       changed_when: false
       register: composer_completion_bash

@@ -1,4 +1,4 @@
-# Copyright 2019-2025 Chris Croome
+# Copyright 2019-2026 Chris Croome
 #
 # This file is part of the Webarchitects Composer Ansible role.
 #
@@ -10,6 +10,14 @@
 ---
 - name: Install Composer
   block:
+
+    - name: Packages present
+      ansible.builtin.apt:
+        pkg:
+          - gnupg
+          - "php{{ composer_php_version }}-cli"
+        update-cache: true
+        state: present
 
     - name: Print the version of Composer to be installed
       ansible.builtin.debug:
@@ -36,10 +44,11 @@
           check_mode: false
 
         - name: GitHub GPG public key imported
-          ansible.builtin.command: gpg --import /root/packagist.asc
+          ansible.builtin.command:
+            cmd: gpg --import /root/packagist.asc
           check_mode: false
           register: composer_gpg_import
-          changed_when: ( "not changed" not in composer_gpg_import.stderr )
+          changed_when: ("not changed" not in composer_gpg_import.stderr)
 
         - name: Composer GPG signature present
           ansible.builtin.get_url:
@@ -50,13 +59,14 @@
           check_mode: false
 
         - name: Check the Composer GPG signature
-          ansible.builtin.command: gpg --verify --logger-fd 1 /root/composer.phar.asc
+          ansible.builtin.command:
+            cmd: gpg --verify --logger-fd 1 /root/composer.phar.asc
           check_mode: false
           changed_when: false
           register: composer_gpg_check
-          failed_when: ( "Good signature" not in composer_gpg_check.stdout )
+          failed_when: ("Good signature" not in composer_gpg_check.stdout)
 
-      when: ( composer_version == "latest" ) or ( composer_version is version('2', '>') )
+      when: (composer_version == "latest") or (composer_version is version('2', '>'))
 
     - name: Install Composer
       ansible.builtin.copy:
