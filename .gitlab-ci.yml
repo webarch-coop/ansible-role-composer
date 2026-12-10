@@ -17,12 +17,14 @@ variables:
   ANSIBLE_INJECT_FACT_VARS: "0"
   ANSIBLE_NOCOWS: "1"
   ANSIBLE_REMOTE_TMP: "/tmp"
+  ANSIBLE_ROLES_PATH: "${CI_PROJECT_DIR}/..:~/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles"
   ANSIBLE_SHELL_ALLOW_WORLD_READABLE_TEMP: "1"
   DEBIAN_FRONTEND: noninteractive
   MOLECULE_VERBOSITY: "0"
   PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   PRE_COMMIT_COLOR: always
   PY_COLORS: "1"
+  USER: "root"
 before_script:
   - whoami
   - pwd
@@ -32,6 +34,8 @@ before_script:
   - yamllint --version
   - which molecule
   - molecule --version
+  - apt update
+  - apt install php-cli -y
 stages:
   - bookworm
   - forky
