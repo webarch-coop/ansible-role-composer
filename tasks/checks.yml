@@ -51,6 +51,15 @@
           - composer_php_version is ansible.builtin.version('7.4.0', '>=', version_type='semver')
         quiet: "{{ 'true' if (ansible_verbosity == 0) else 'false' }}"
 
+    - name: Set a fact for the php-cli version that should be present
+      ansible.builtin.set_fact:
+        composer_php_pkg: "php{{ composer_php_version | ansible.builtin.regex_replace('[.][0-9]{1,2}$')}}-cli"
+
+    - name: Print the php-cli version required
+      ansible.builtin.debug:
+        var: composer_php_pkg
+        verbosity: 1
+
     - name: Print the version of Composer required
       ansible.builtin.debug:
         var: composer_version

@@ -15,7 +15,7 @@
       ansible.builtin.apt:
         pkg:
           - gnupg
-          - "php{{ composer_php_version | ansible.builtin.regex_replace('[.][0-9]$')}}-cli"
+          - "php{{ composer_php_version | ansible.builtin.regex_replace('[.][0-9]{1,2}$')}}-cli"
         update-cache: true
         state: present
 
